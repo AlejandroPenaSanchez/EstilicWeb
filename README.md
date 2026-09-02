@@ -40,36 +40,45 @@ La web está pensada para mostrar:
 ## Necesidades técnicas
 
 1. Frontend responsivo y accesible
-- Utilizar Vue.js para el frontend y crear un diseño adaptable en escritorio y móvil.
+- Utiliza todo el diseño que hay en la carpeta de public-front-Estilic para hacer el front de la parte publica
+- importante que el diseño se vea igual que public-front-Estilic/index-v2.html
+- Para el frontend y crear un diseño adaptable en escritorio y móvil.
 - La navegación debe ser clara y fácil de usar.
 - El contenido debe ser visible sin errores en navegadores modernos.
+- Orientar el front a Movile First
+- Elige las tecnologias y frameworks mas adecuados para el Front toda la pagina para que sea responsive, eficiente y facil de modificar
 
 2. Backend
-- Utilizar Go para el backend y crearlo mantenible, limpio y optimizado.
+- Utilizar .net 10 para el backend y crearlo mantenible, limpio y optimizado.
 - Crear un backend muy seguro, teniendo encuenta todas las amenazas de seguridad posibles.
-- tener una arquitectura limpia para no depender de bases de datos o dependencias externas
+- Sigue clean arquitecture para no depender de bases de datos o dependencias externas
 
 3. Login de administrador
 - Implementar una página de login con validación de credenciales.
 - Proteger las rutas del panel admin para no permitir acceso a usuarios no autorizados.
 - Mantener sesión hasta que el admin cierre sesión o caduque un tocken con dicho tiempo de caducidad puesto en la configuracion.
 
-4. Gestión de áreas y páginas
+4. Front administrador
+- Sigue todos los diseños de admin-front-DESIGN.md para el front del admin
+- Basate en admin-front.html para hacer el front del admin
+- Orientar a Mmovile First
+
+5. Gestión de áreas y páginas
 - Cada área debe poder ser creada desde el panel admin.
 - Las áreas deben tener páginas propias con contenido dinámico y una pagina principal de cada area.
 - El sistema debe soportar la creación y edición de páginas de área mediante un editor WYSIWYG.
 
-5. Publicaciones y noticias
+6. Publicaciones y noticias
 - El admin debe poder crear publicaciones que serian paginas pero con título, autor, fecha, extracción de texto y contenido enriquecido.
 - Debe existir un listado admin con búsqueda, paginación y acciones (ver, editar, borrar).
 - El sitio público debe poder mostrar las publicaciones en la página principal o en una area de noticias.
 
-6. Editor de contenidos
+7. Editor de contenidos
 - Integrar un editor en el panel admin.
 - El editor debe permitir guardar y actualizar contenido para páginas o publicaciones.
 - Debe generar datos estructurados que luego puedan renderizarse en las páginas del sitio.
 
-7. Base de datos
+8. Base de datos
 - usar PostgreSql 
 
 ## Requisitos no funcionales

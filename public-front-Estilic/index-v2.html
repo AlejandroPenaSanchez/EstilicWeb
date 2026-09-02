@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilic — Club Deportivo del Cinca Medio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@10..48,400;10..48,500;10..48,600;10..48,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* =================================================================
+   ESTILIC V2 — Outdoor / digital product direction
+   Verde bosque profundo + crema + amarillo solar
+   Bento de bienvenida, formas orgánicas, fotografía protagonista
+   ================================================================= */
+
+:root{
+  --bg:        #f5f1e8;
+  --bg-2:      #ebe4d2;
+  --paper:     #fbf8f0;
+  --ink:       #14201a;
+  --ink-2:     #2c3b32;
+  --ink-3:     #5b6a60;
+
+  --forest:    #1f3a2a;
+  --forest-2:  #2a5238;
+  --moss:      #4a7a4a;
+  --sun:       #f0c64a;
+  --sun-2:     #e6a92a;
+  --clay:      #c2542c;
+  --sky:       #6f93b4;
+
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --serif:   'Instrument Serif', Georgia, serif;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+
+  --maxw: 1360px;
+  --gut: clamp(18px, 3vw, 36px);
+  --nav-h: 72px;
+
+  --shadow-sm: 0 2px 8px rgba(20,32,26,.06);
+  --shadow-md: 0 8px 28px rgba(20,32,26,.10);
+  --shadow-lg: 0 16px 48px rgba(20,32,26,.16);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* Fine grain background texture */
+body::before{
+  content:""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(900px 600px at -10% -10%, rgba(240,198,74,.10), transparent 60%),
+    radial-gradient(900px 600px at 110% 110%, rgba(31,58,42,.08), transparent 60%);
+}
+
+.italic{ font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.005em; }
+
+/* ========== LAYOUT ========== */
+.wrap{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gut);
+  position: relative; z-index: 1;
+}
+
+/* ========== NAV ========== */
+.nav{
+  position: sticky; top: 0; z-index: 50;
+  padding: 14px 0;
+  transition: backdrop-filter .25s ease, background .25s ease;
+}
+.nav.scrolled{
+  background: rgba(245,241,232,.85);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 1px 0 rgba(20,32,26,.06);
+}
+.nav__inner{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  height: var(--nav-h);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 8px 8px 8px 22px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(20,32,26,.06);
+}
+.brand{
+  display: inline-flex; align-items: center;
+  height: 100%;
+}
+.brand__logo{
+  height: 44px; width: auto;
+  display: block;
+  /* Logo is B&N on white — sit it nicely on the cream nav pill */
+  mix-blend-mode: multiply;
+}
+
+.nav__links{
+  display: flex; gap: 2px; justify-content: center;
+  list-style: none;
+}
+.nav__links a{
+  display: inline-block;
+  padding: 9px 16px;
+  font-size: 14px; font-weight: 500;
+  color: var(--ink-2);
+  border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+}
+.nav__links a:hover, .nav__links a.active{
+  background: var(--bg-2); color: var(--forest);
+}
+.nav__cta{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px;
+  background: var(--forest); color: var(--paper);
+  border-radius: 999px;
+  font-weight: 500; font-size: 14px;
+  transition: transform .2s ease, background .2s ease;
+}
+.nav__cta:hover{ background: var(--forest-2); transform: translateY(-1px); }
+.nav__cta::after{ content: "→"; }
+.nav__burger{
+  display: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  align-items: center; justify-content: center;
+}
+.nav__burger span{
+  display: block; width: 16px; height: 2px;
+  background: var(--ink); border-radius: 2px;
+  position: relative;
+}
+.nav__burger span::before, .nav__burger span::after{
+  content: ""; position: absolute; left: 0;
+  width: 16px; height: 2px; background: var(--ink); border-radius: 2px;
+}
+.nav__burger span::before{ top: -5px; }
+.nav__burger span::after{ top: 5px; }
+
+/* ========== HERO BENTO ========== */
+.hero{
+  padding: 18px 0 40px;
+}
+.bento{
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  min-height: calc(100vh - var(--nav-h) - 80px);
+}
+
+/* — main hero card (left, spans both rows) — */
+.bento__main{
+  grid-row: 1 / 3;
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--forest);
+  color: var(--paper);
+  display: flex; flex-direction: column;
+  padding: clamp(28px, 4vw, 48px);
+  min-height: 540px;
+}
+.bento__main::before{
+  content: ""; position: absolute; inset: 0;
+  background-image: url('img/Estiche-Vistas-2.jpg');
+  background-size: cover; background-position: center 40%;
+  filter: saturate(.7) brightness(.95);
+  z-index: 0;
+}
+.bento__main::after{
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(80% 60% at 0% 100%, rgba(31,58,42,.85), transparent 60%),
+    linear-gradient(180deg, rgba(20,32,26,.25), rgba(20,32,26,.55));
+  z-index: 1;
+}
+.bento__main > *{ position: relative; z-index: 2; }
+
+.hero__top{
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.pill{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.18);
+  font-size: 12px; font-weight: 500;
+  color: var(--paper);
+}
+.pill__dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(240,198,74,.25); }
+.hero__loc{
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: rgba(251,248,240,.85);
+}
+
+.hero__title{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(48px, 2.5vw, 108px);
+  line-height: .92; letter-spacing: -.04em;
+  margin-top: 32px;
+  color: var(--paper);
+  margin-bottom: auto;
+}
+.hero__title .italic{
+  color: var(--sun);
+  font-weight: 400;
+}
+.hero__sub{
+  font-family: var(--display);
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: rgba(251,248,240,.82);
+  max-width: 46ch;
+  margin-top: 20px;
+}
+
+.hero__ctas{
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;
+}
+.btn{
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 15px; font-weight: 500;
+  font-family: var(--display);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn--sun{
+  background: var(--sun); color: var(--ink);
+}
+.btn--sun:hover{ background: var(--sun-2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,198,74,.35); }
+.btn--paper{ background: var(--paper); color: var(--ink); }
+.btn--paper:hover{ background: #fff; transform: translateY(-2px); }
+.btn--glass{
+  background: rgba(255,255,255,.10);
+  color: var(--paper);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(10px);
+}
+.btn--glass:hover{ background: rgba(255,255,255,.18); }
+.btn--ink{ background: var(--ink); color: var(--paper); }
+.btn--ink:hover{ background: var(--forest); }
+.btn__arrow{ display: inline-block; transition: transform .2s ease; }
+.btn:hover .btn__arrow{ transform: translateX(3px); }
+
+.hero__stats{
+  display: grid; grid-template-columns: repeat(3, auto);
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+.hstat__num{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(32px, 4vw, 44px);
+  color: var(--paper);
+  line-height: 1; letter-spacing: -.03em;
+  display: flex; align-items: baseline; gap: 4px;
+}
+.hstat__num em{
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  color: var(--sun); font-size: .55em; letter-spacing: 0;
+}
+.hstat__lab{
+  font-size: 12px; color: rgba(251,248,240,.65);
+  letter-spacing: .04em; margin-top: 6px;
+}
+
+/* — top right card: featured news — */
+.bento__feat{
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-2);
+  min-height: 280px;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.bento__feat:hover{ transform: translateY(-3px); }
+.bento__feat img{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+}
+.bento__feat:hover img{ transform: scale(1.06); }
+.bento__feat::after{
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(20,32,26,.85) 100%);
+}
+.bento__feat-body{
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 24px;
+  z-index: 1;
+  color: var(--paper);
+}
+.bento__feat-body .pill{
+  background: var(--sun); color: var(--ink);
+  border: none;
+  margin-bottom: 12px;
+}
+.bento__feat-body .pill__dot{ background: var(--ink); box-shadow: none; }
+.bento__feat-title{
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.15; letter-spacing: -.02em;
+}
+.bento__feat-arrow{
+  position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid; place-items: center;
+  font-size: 18px;
+  z-index: 1;
+  transition: transform .25s ease, background .25s ease;
+}
+.bento__feat:hover .bento__feat-arrow{ background: var(--sun); transform: rotate(-45deg); }
+
+/* — bottom right card: next event — */
+.bento__event{
+  border-radius: var(--r-xl);
+  background: var(--paper);
+  padding: clamp(22px, 2.5vw, 30px);
+  display: flex; flex-direction: column;
+  gap: 14px;
+  position: relative; overflow: hidden;
+  border: 1px solid rgba(20,32,26,.06);
+}
+.bento__event::before{
+  content: ""; position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: var(--sun);
+  top: -110px; right: -90px;
+  opacity: .6;
+}
+.bento__event-head{
+  display: flex; justify-content: space-between; align-items: flex-start;
+  position: relative; z-index: 1;
+}
+.bento__event-eyebrow{
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.bento__event-eyebrow strong{ color: var(--clay); }
+.bento__event-date{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: .9; letter-spacing: -.03em;
+  color: var(--ink);
+  position: relative; z-index: 1;
+}
+.bento__event-date span{
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: .5em; color: var(--clay); margin-left: 4px;
+}
+.bento__event-title{
+  font-family: var(--display); font-weight: 500;
+  font-size: 19px; line-height: 1.2; letter-spacing: -.015em;
+  color: var(--ink);
+  position: relative; z-index: 1;
+}
+.bento__event-where{
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: var(--ink-3);
+  position: relative; z-index: 1;
+}
+.bento__event-foot{
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(20,32,26,.18);
+  position: relative; z-index: 1;
+}
+.bento__event-foot a{
+  font-size: 13px; font-weight: 600; color: var(--forest);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* Areas mini-strip on the bento bottom (inside main card)
+   We stack a small area rail at the bottom of bento__main */
+.hero__rail{
+  margin-top: clamp(24px, 3vw, 36px);
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.rail-chip{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.20);
+  font-size: 13px; font-weight: 500;
+  color: var(--paper);
+  transition: background .2s ease, transform .2s ease;
+  backdrop-filter: blur(8px);
+}
+.rail-chip:hover{ background: var(--sun); color: var(--ink); border-color: var(--sun); transform: translateY(-1px); }
+.rail-chip__dot{
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; opacity: .7;
+}
+
+/* ========== SECTION HEAD ========== */
+.section{
+  padding: clamp(60px, 8vw, 100px) 0;
+  position: relative;
+}
+.section--cream{ background: var(--bg-2); }
+.section--paper{ background: var(--paper); }
+.section--forest{
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.s-head{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.s-head__eyebrow{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 12px;
+}
+.section--forest .s-head__eyebrow{ color: rgba(251,248,240,.6); }
+.s-head__eyebrow::before{
+  content: ""; width: 24px; height: 1.5px; background: var(--clay); display: inline-block;
+}
+.s-head__title{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: .98; letter-spacing: -.035em;
+  max-width: 16ch;
+}
+.s-head__title .italic{ color: var(--clay); }
+.section--forest .s-head__title .italic{ color: var(--sun); }
+.s-head__cta{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 14px; font-weight: 500;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.s-head__cta:hover{ background: var(--ink); color: var(--paper); }
+.section--forest .s-head__cta{ border-color: var(--paper); color: var(--paper); }
+.section--forest .s-head__cta:hover{ background: var(--paper); color: var(--ink); }
+
+/* ========== ÁREAS  (cards) ========== */
+.areas{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.area{
+  position: relative;
+  border-radius: var(--r-lg);
+  padding: 24px;
+  min-height: 240px;
+  background: var(--paper);
+  border: 1px solid rgba(20,32,26,.07);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  cursor: pointer;
+}
+.area:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.area__shape{
+  position: absolute;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  top: -60px; right: -60px;
+  opacity: .9;
+  transition: transform .5s ease;
+}
+.area:hover .area__shape{ transform: scale(1.15) rotate(20deg); }
+.area__num{
+  font-family: var(--display); font-weight: 500;
+  font-size: 13px; color: var(--ink-3);
+  letter-spacing: .04em;
+  position: relative; z-index: 1;
+}
+.area__name{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -.025em; line-height: 1.05;
+  color: var(--ink);
+  margin-top: 16px;
+  position: relative; z-index: 1;
+}
+.area__name .italic{ color: var(--clay); }
+.area__desc{
+  font-family: var(--display); font-size: 14px;
+  color: var(--ink-3); line-height: 1.45;
+  margin-top: 8px;
+  max-width: 30ch;
+  position: relative; z-index: 1;
+}
+.area__foot{
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px;
+  position: relative; z-index: 1;
+}
+.area__count{
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px; color: var(--ink-3);
+}
+.area__arrow{
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--ink); color: var(--paper);
+  display: grid; place-items: center;
+  transition: transform .25s ease, background .25s ease;
+  font-size: 16px;
+}
+.area:hover .area__arrow{
+  background: var(--clay); transform: rotate(-45deg);
+}
+
+/* Area variants — colored variant uses dark bg with sun shape */
+.area--dark{
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+.area--dark .area__num{ color: rgba(251,248,240,.55); }
+.area--dark .area__name{ color: var(--paper); }
+.area--dark .area__name .italic{ color: var(--sun); }
+.area--dark .area__desc{ color: rgba(251,248,240,.65); }
+.area--dark .area__count{ color: rgba(251,248,240,.65); }
+.area--dark .area__arrow{ background: var(--sun); color: var(--ink); }
+.area--dark:hover .area__arrow{ background: var(--paper); }
+
+/* ========== ACTUALIDAD ========== */
+.news{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.news__card{
+  display: flex; flex-direction: column; gap: 12px;
+  cursor: pointer;
+  transition: transform .25s ease;
+}
+.news__card:hover{ transform: translateY(-3px); }
+.news__media{
+  width: 100%; aspect-ratio: 4/3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg-2);
+  position: relative;
+}
+.news__media img{
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .8s ease;
+}
+.news__card:hover .news__media img{ transform: scale(1.05); }
+.news__media--ph{
+  display: flex; align-items: center; justify-content: center;
+  background:
+    repeating-linear-gradient(135deg,
+      var(--bg-2) 0 24px,
+      var(--bg) 24px 48px);
+}
+.news__media--ph .ph-tag{
+  background: var(--paper); color: var(--ink);
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 500;
+}
+.news__cat{
+  position: absolute; top: 14px; left: 14px;
+  background: var(--paper);
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink); letter-spacing: .02em;
+}
+.news__date{
+  font-size: 12px; color: var(--ink-3);
+  font-weight: 500; letter-spacing: .04em;
+}
+.news__title{
+  font-family: var(--display); font-weight: 500;
+  font-size: 19px; line-height: 1.25; letter-spacing: -.015em;
+  color: var(--ink);
+}
+.news__excerpt{
+  font-family: var(--display);
+  font-size: 14px; color: var(--ink-3); line-height: 1.5;
+}
+
+/* ========== AGENDA / PRÓXIMAS SALIDAS ========== */
+.agenda{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.ev{
+  background: var(--paper);
+  border: 1px solid rgba(20,32,26,.07);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center; gap: 22px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  cursor: pointer;
+}
+.ev:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(20,32,26,.12);
+}
+.ev__date{
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  padding: 10px 8px;
+}
+.ev__day{
+  display: block;
+  font-family: var(--display); font-weight: 600;
+  font-size: 28px; line-height: 1; letter-spacing: -.02em;
+  color: var(--forest);
+}
+.ev__month{
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--ink-3); letter-spacing: .12em;
+  text-transform: uppercase; margin-top: 4px;
+}
+.ev__body h4{
+  font-family: var(--display); font-weight: 500;
+  font-size: 16px; line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.ev__where{
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px; color: var(--ink-3);
+}
+.ev__tag{
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--bg-2); color: var(--ink-2);
+}
+
+/* ========== QUIENES SOMOS (forest) ========== */
+.somos{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 5vw, 80px);
+  align-items: center;
+}
+.somos__copy h2{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1; letter-spacing: -.035em;
+  color: var(--paper);
+  margin-bottom: 24px;
+}
+.somos__copy h2 .italic{ color: var(--sun); }
+.somos__copy p{
+  font-family: var(--display);
+  font-size: 17px; line-height: 1.6;
+  color: rgba(251,248,240,.78);
+  margin-bottom: 14px;
+  max-width: 50ch;
+}
+.somos__copy .btn{ margin-top: 16px; }
+
+.somos__media{
+  position: relative;
+}
+.somos__img{
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  filter: saturate(.9);
+}
+.somos__badge{
+  position: absolute;
+  bottom: -28px; left: -28px;
+  width: 140px; height: 140px;
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: var(--shadow-md);
+}
+.somos__badge strong{
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 36px;
+  display: block; line-height: 1; margin-bottom: 4px;
+}
+.somos__sticker{
+  position: absolute;
+  top: 18px; right: 18px;
+  background: var(--paper);
+  padding: 10px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 500;
+  color: var(--ink);
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.somos__sticker .pill__dot{ background: var(--clay); box-shadow: 0 0 0 4px rgba(194,84,44,.2); }
+
+@keyframes spin{ to { transform: rotate(360deg); } }
+
+/* ========== CONTACTO ========== */
+.contact{
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+}
+.contact__copy h2{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1; letter-spacing: -.03em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.contact__copy h2 .italic{ color: var(--clay); }
+.contact__copy > p{
+  font-family: var(--display);
+  font-size: 16px; color: var(--ink-3); line-height: 1.55;
+  max-width: 38ch; margin-bottom: 28px;
+}
+.info{
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--bg-2);
+  border-radius: var(--r-md);
+  padding: 18px;
+}
+.info-item{
+  display: grid; grid-template-columns: 36px 1fr;
+  align-items: center; gap: 14px;
+  padding: 12px 8px;
+  border-bottom: 1px dashed rgba(20,32,26,.15);
+}
+.info-item:last-child{ border-bottom: none; }
+.info-item__ic{
+  width: 36px; height: 36px;
+  background: var(--paper);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--forest);
+}
+.info-item__txt strong{
+  display: block; font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 2px;
+}
+.info-item__txt span{
+  font-family: var(--display); font-size: 14px;
+  color: var(--ink);
+}
+
+.form{
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  padding: clamp(24px, 3vw, 36px);
+  display: flex; flex-direction: column; gap: 16px;
+  border: 1px solid rgba(20,32,26,.07);
+  box-shadow: var(--shadow-sm);
+}
+.form__row{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field{ display: flex; flex-direction: column; gap: 6px; }
+.field label{
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.field input, .field textarea{
+  font-family: var(--display); font-size: 15px;
+  padding: 12px 14px;
+  border: 1px solid rgba(20,32,26,.12);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.field input:focus, .field textarea:focus{
+  border-color: var(--forest);
+  background: var(--paper);
+}
+.field textarea{ resize: vertical; min-height: 100px; }
+
+/* ========== FOOTER ========== */
+.footer{
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(56px, 7vw, 84px) 0 28px;
+}
+.footer__top{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: clamp(36px, 5vw, 56px);
+  border-bottom: 1px solid rgba(251,248,240,.15);
+}
+.footer__giant{
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: .85; letter-spacing: -.05em;
+  color: var(--paper);
+}
+.footer__giant .italic{ color: var(--sun); }
+.footer__logo{
+  height: 80px; width: auto; display: block;
+  /* JPG B&N con fondo blanco: invert vuelve el fondo negro,
+     `lighten` lo descarta sobre el footer oscuro y deja la marca clara */
+  filter: invert(1);
+  mix-blend-mode: lighten;
+  margin-bottom: 18px;
+}
+.footer__brand p{
+  font-family: var(--serif); font-style: italic;
+  font-size: 16px; color: rgba(251,248,240,.6);
+  margin-top: 14px; max-width: 32ch;
+}
+.footer__col h4{
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(251,248,240,.5);
+  margin-bottom: 16px;
+}
+.footer__col ul{ list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer__col a{
+  font-size: 14px; color: rgba(251,248,240,.85);
+  transition: color .2s ease;
+}
+.footer__col a:hover{ color: var(--sun); }
+.footer__bottom{
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; flex-wrap: wrap; gap: 12px;
+  font-size: 12px;
+}
+.footer__bottom span{ color: rgba(251,248,240,.5); }
+.footer__bottom a{ color: rgba(251,248,240,.7); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1080px){
+  .areas{ grid-template-columns: repeat(2, 1fr); }
+  .news{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 880px){
+  .bento{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: auto;
+  }
+  .bento__main{ grid-row: auto; min-height: 520px; }
+  .somos{ grid-template-columns: 1fr; }
+  .somos__media{ order: -1; max-width: 480px; margin: 0 auto; }
+  .somos__badge{ width: 110px; height: 110px; left: -16px; bottom: -16px; }
+  .somos__badge strong{ font-size: 28px; }
+  .contact{ grid-template-columns: 1fr; }
+  .footer__top{ grid-template-columns: 1fr 1fr; }
+  .agenda{ grid-template-columns: 1fr; }
+}
+@media (max-width: 640px){
+  .nav__links{ display: none; }
+  .nav__cta span{ display: none; }
+  .nav__burger{ display: inline-flex; }
+  .areas{ grid-template-columns: 1fr; }
+  .news{ grid-template-columns: 1fr; }
+  .form__row{ grid-template-columns: 1fr; }
+  .s-head{ grid-template-columns: 1fr; }
+  .footer__top{ grid-template-columns: 1fr; }
+  .ev{ grid-template-columns: 64px 1fr; }
+  .ev__tag{ grid-column: 2; justify-self: start; }
+  .hero__stats{ grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .hstat__num{ font-size: 26px; }
+  .bento__feat{ min-height: 220px; }
+  .brand__logo{ height: 36px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- =============== NAV =============== -->
+  <div class="wrap">
+    <nav class="nav" :class="{ scrolled }">
+      <div class="nav__inner">
+        <a href="index-v2.html" class="brand" aria-label="Club Deportivo Estilic — Cinca Medio">
+          <img src="img/logo_Estilic-2.jpg" alt="Club Deportivo Estilic — Cinca Medio" class="brand__logo">
+        </a>
+        <ul class="nav__links">
+          <li><a href="#areas">Áreas</a></li>
+          <li><a href="#actualidad">Actualidad</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#somos">El club</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#contacto" class="nav__cta"><span>Hazte socio</span></a>
+        <button class="nav__burger" aria-label="Menú" @click="menuOpen = !menuOpen">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =============== HERO BENTO =============== -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="bento">
+
+        <!-- LEFT: main hero card -->
+        <div class="bento__main">
+          <div class="hero__top">
+            <span class="pill">
+              <span class="pill__dot"></span>
+              Temporada 2026 abierta
+            </span>
+            <span class="hero__loc">Estiche · Huesca · Aragón</span>
+          </div>
+
+          <h1 class="hero__title">
+            Deporte y <span class="italic">comunidad</span><br>
+            en el Cinca Medio.
+          </h1>
+    
+
+          <div class="hero__ctas">
+            <a href="#contacto" class="btn btn--sun">
+              Únete al club <span class="btn__arrow">→</span>
+            </a>
+            <a href="#agenda" class="btn btn--glass">
+              Ver próximas salidas
+            </a>
+          </div>
+
+          <div class="hero__rail">
+            <a v-for="a in areas" :key="a.slug" :href="'area.html?area=' + a.slug" class="rail-chip">
+              <span class="rail-chip__dot"></span>{{ a.nombre }}
+            </a>
+          </div>
+        </div>
+
+        <!-- TOP RIGHT: next event -->
+        <a href="#agenda" class="bento__event">
+          <div class="bento__event-head">
+            <span class="bento__event-eyebrow">Próximo evento · <strong>{{ proximo.area }}</strong></span>
+          </div>
+          <div class="bento__event-date">
+            {{ proximo.dia }}<span>{{ proximo.mes }}</span>
+          </div>
+          <div>
+            <div class="bento__event-title">{{ proximo.titulo }}</div>
+            <div class="bento__event-where">{{ proximo.lugar }}</div>
+          </div>
+          
+        </a>
+
+        <!-- BOTTOM RIGHT: featured news -->
+        <a :href="'articulo.html?id=' + featNews.id" class="bento__feat">
+          <img :src="featNews.img" :alt="featNews.titulo" v-if="featNews.img">
+          <div class="bento__feat-body">
+            <span class="pill">
+              <span class="pill__dot"></span>
+              Lo más leído
+            </span>
+            <h3 class="bento__feat-title">{{ featNews.titulo }}</h3>
+          </div>
+          <span class="bento__feat-arrow">→</span>
+        </a>
+
+        
+        <div class="bento__event-foot">
+          <a href="#agenda">
+            Ver agenda completa
+            <span class="btn__arrow">→</span>
+          </a>
+          <span style="font-size:12px;color:var(--ink-3)">+5 más este trimestre</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<!-- =============== AGENDA =============== -->
+  <section class="section section--cream" id="agenda">
+    <div class="wrap">
+      <div class="s-head">
+        <div>
+          <span class="s-head__eyebrow">Agenda</span>
+          <h2 class="s-head__title">Próximas salidas y <span class="italic">torneos.</span></h2>
+        </div>
+        <a href="#" class="s-head__cta">Calendario completo →</a>
+      </div>
+
+      <div class="agenda">
+        <a v-for="(e, i) in eventos" :key="i" href="#" class="ev">
+          <div class="ev__date">
+            <span class="ev__day">{{ e.dia }}</span>
+            <span class="ev__month">{{ e.mes }}</span>
+          </div>
+          <div class="ev__body">
+            <h4>{{ e.titulo }}</h4>
+            <span class="ev__where">{{ e.lugar }}</span>
+          </div>
+          <span class="ev__tag">{{ e.area }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<!-- =============== ACTUALIDAD =============== -->
+  <section class="section" id="actualidad">
+    <div class="wrap">
+      <div class="s-head">
+        <div>
+          <span class="s-head__eyebrow">Actualidad</span>
+          <h2 class="s-head__title">Lo último <span class="italic">del club.</span></h2>
+        </div>
+        <a href="noticias.html" class="s-head__cta">Ver todas las noticias →</a>
+      </div>
+
+      <div class="news">
+        <a
+          v-for="n in noticiasGrid"
+          :key="n.id"
+          :href="'articulo.html?id=' + n.id"
+          class="news__card"
+        >
+          <div class="news__media" :class="{ 'news__media--ph': !n.img }">
+            <img v-if="n.img" :src="n.img" :alt="n.titulo">
+            <span v-else class="ph-tag">{{ n.area }}</span>
+            <span class="news__cat">{{ n.area }}</span>
+          </div>
+          <span class="news__date">{{ n.fecha }}</span>
+          <h3 class="news__title">{{ n.titulo }}</h3>
+          <p class="news__excerpt">{{ n.extracto }}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== ÁREAS =============== -->
+  <section class="section section--cream" id="areas">
+    <div class="wrap">
+      <div class="s-head">
+        <div>
+          <span class="s-head__eyebrow">Lo que hacemos</span>
+          <h2 class="s-head__title">Seis áreas, un mismo <span class="italic">paisaje.</span></h2>
+        </div>
+        <a href="#" class="s-head__cta">Ver todas las actividades →</a>
+      </div>
+      <div class="areas">
+        <a
+          v-for="(a, i) in areas"
+          :key="a.slug"
+          :href="'area.html?area=' + a.slug"
+          class="area"
+          :class="{ 'area--dark': a.dark }"
+        >
+          <div class="area__shape" :style="{ background: a.color }"></div>
+          <span class="area__num">0{{ i + 1 }} / 06</span>
+          <div>
+            <h3 class="area__name">
+              <span v-if="a.italic" class="italic">{{ a.nombre }}</span>
+              <span v-else>{{ a.nombre }}</span>
+            </h3>
+            <p class="area__desc">{{ a.descripcion }}</p>
+          </div>
+          <div class="area__foot">
+            <span class="area__count">{{ a.actividad }}</span>
+            <span class="area__arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== QUIENES SOMOS =============== -->
+  <section class="section section--forest" id="somos">
+    <div class="wrap">
+      <div class="somos">
+        <div class="somos__copy">
+          <span class="s-head__eyebrow">Quiénes somos</span>
+          <h2>Un club por la <span class="italic">gente del territorio.</span></h2>
+          <p>
+            Nacimos en Estiche, un pueblo de la comarca del Cinca Medio (Huesca),
+            con la idea de que el deporte fuera la excusa para juntar a personas de
+            todas las edades del territorio.
+          </p>
+          <p>
+            Somos una entidad sin ánimo de lucro. Organizamos torneos escolares,
+            andadas populares, salidas en bici, partidas de petanca y rutas de
+            escalada para todos los niveles. Cualquiera puede sumarse.
+          </p>
+          <a href="#contacto" class="btn btn--sun">
+            Hazte socio <span class="btn__arrow">→</span>
+          </a>
+        </div>
+        <div class="somos__media">
+          <img src="img/ESTICHE-vistas.jpg" alt="Vistas del pueblo de Estiche, Cinca Medio" class="somos__img">
+          <div class="somos__sticker">
+            <span class="pill__dot"></span>
+            Estiche, Huesca
+          </div>
+          <div class="somos__badge">
+            <strong>1998</strong>
+            fundación<br>del club
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== CONTACTO =============== -->
+  <section class="section section--paper" id="contacto">
+    <div class="wrap">
+      <div class="s-head">
+        <div>
+          <span class="s-head__eyebrow">Contacto</span>
+          <h2 class="s-head__title">Escríbenos, o pásate <span class="italic">por el local.</span></h2>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="contact__copy">
+          <p>
+            Para hacerte socio, proponer una salida, organizar un torneo o
+            cualquier duda. Respondemos en un par de días, palabra de club.
+          </p>
+
+          <div class="info">
+            <div class="info-item">
+              <span class="info-item__ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="info-item__txt">
+                <strong>Local</strong>
+                <span>Estiche, San Miguel de Cinca · 22410 Huesca</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-item__ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div class="info-item__txt">
+                <strong>Email</strong>
+                <span><a href="mailto:club@estilic.es">club@estilic.es</a></span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-item__ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </span>
+              <div class="info-item__txt">
+                <strong>Redes</strong>
+                <span>@ClubEstilic — Facebook · Instagram</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-item__ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div class="info-item__txt">
+                <strong>Cuota anual</strong>
+                <span>25€ adultos · gratis menores de 16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" @submit.prevent="enviarFormulario">
+          <div class="form__row">
+            <div class="field">
+              <label>Nombre</label>
+              <input v-model="form.nombre" type="text" placeholder="¿Cómo te llamas?">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input v-model="form.email" type="email" placeholder="correo@ejemplo.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>Asunto</label>
+            <input v-model="form.asunto" type="text" placeholder="Hazte socio, proponer una salida…">
+          </div>
+          <div class="field">
+            <label>Mensaje</label>
+            <textarea v-model="form.mensaje" placeholder="Cuéntanos qué te trae por aquí."></textarea>
+          </div>
+          <button type="submit" class="btn btn--ink" style="align-self: flex-start;">
+            <span v-if="!enviado">Enviar mensaje</span>
+            <span v-else>¡Recibido! ✓</span>
+            <span class="btn__arrow" v-if="!enviado">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== FOOTER =============== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="img/logo_Estilic-2.jpg" alt="Club Deportivo Estilic — Cinca Medio" class="footer__logo">
+          <p>Club deportivo del Cinca Medio. Pueblo, paisaje y movimiento desde 1998.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Áreas</h4>
+          <ul>
+            <li v-for="a in areas" :key="a.slug">
+              <a :href="'area.html?area=' + a.slug">{{ a.nombre }}</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Club</h4>
+          <ul>
+            <li><a href="#somos">Quiénes somos</a></li>
+            <li><a href="#actualidad">Actualidad</a></li>
+            <li><a href="#agenda">Agenda</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Encuéntranos</h4>
+          <ul>
+            <li>Estiche, Huesca</li>
+            <li><a href="mailto:club@estilic.es">club@estilic.es</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Club Deportivo Estilic · Cinca Medio · Huesca</span>
+        <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a></span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============= Vue 2 ============= -->
+<script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+<script src="estilic-shared.js"></script>
+<script>
+new Vue({
+  el: '#app',
+  data: {
+    scrolled: false,
+    menuOpen: false,
+    enviado: false,
+    areas: [
+      { slug: "ajedrez",  nombre: "Ajedrez",   descripcion: "Torneos escolares y campeonatos comarcales.",        actividad: "3 torneos en curso",  italic: false, dark: false, color: "#f0c64a" },
+      { slug: "montana",  nombre: "Montaña",   descripcion: "Andadas populares, senderismo y rutas.",              actividad: "Salida cada 15 días", italic: true,  dark: true,  color: "#4a7a4a" },
+      { slug: "bicis",    nombre: "Bicis",     descripcion: "Salidas ciclistas por el Cinca y Somontano.",         actividad: "Ruta este sábado",    italic: false, dark: false, color: "#c2542c" },
+      { slug: "escalada", nombre: "Escalada",  descripcion: "Cursos, salidas en roca y federación.",               actividad: "Curso primavera",     italic: true,  dark: false, color: "#6f93b4" },
+      { slug: "petanca",  nombre: "Petanca",   descripcion: "Liga local, torneos y partidas amistosas.",           actividad: "Liga 12 equipos",     italic: false, dark: true,  color: "#f0c64a" },
+      { slug: "estiche",  nombre: "Estiche",   descripcion: "El pueblo del club: rutas, miradores e historia.",    actividad: "Ruta autoguiada",     italic: true,  dark: false, color: "#4a7a4a" }
+    ],
+    noticiasGrid: [],
+    featNews: { id: 2, titulo: "Andada Popular «Pasos Solidarios» — Mañana de montaña y comunidad", img: "img/andada.jpg" },
+    proximo:  { dia: 15, mes: "feb", titulo: "II Torneo de Ajedrez — Fase Estiche", lugar: "Salón Municipal · 10:00", area: "Ajedrez" },
+    eventos: [
+      { dia: 15, mes: 'feb', titulo: 'II Torneo de Ajedrez — Fase Estiche',          lugar: 'Salón Municipal, Estiche',         area: 'Ajedrez'  },
+      { dia: 22, mes: 'mar', titulo: 'Andada popular «Pasos Solidarios»',            lugar: 'Salida desde Santalecina',         area: 'Montaña'  },
+      { dia: 22, mes: 'mar', titulo: 'II Torneo de Ajedrez — Fase Albalate',         lugar: 'Casa de Cultura, Albalate',        area: 'Ajedrez'  },
+      { dia: 6,  mes: 'abr', titulo: 'Salida en bici — Ruta del Cinca',              lugar: 'Salida desde Estiche, 9:00',       area: 'Bicis'    },
+      { dia: 25, mes: 'abr', titulo: 'II Torneo de Ajedrez — Final Monzón',          lugar: 'Pabellón Juventud, Monzón',        area: 'Ajedrez'  },
+      { dia: 11, mes: 'may', titulo: 'Curso de iniciación a la escalada',            lugar: 'Rocódromo de Monzón',              area: 'Escalada' }
+    ],
+    form: { nombre:'', email:'', asunto:'', mensaje:'' }
+  },
+  mounted(){
+    if (window.MOCK_NOTICIAS) {
+      // Featured: pick first with image, or fallback
+      const conImg = window.MOCK_NOTICIAS.filter(n => n.img);
+      if (conImg.length) this.featNews = conImg[0];
+      // Grid: next 3 noticias (excluding the featured)
+      this.noticiasGrid = window.MOCK_NOTICIAS
+        .filter(n => n.id !== this.featNews.id)
+        .slice(0, 3);
+    }
+    window.addEventListener('scroll', () => {
+      this.scrolled = window.scrollY > 8;
+    }, { passive: true });
+  },
+  methods: {
+    enviarFormulario(){
+      this.enviado = true;
+      setTimeout(() => { this.enviado = false; }, 2400);
+    }
+  }
+});
+</script>
+</body>
+</html>
